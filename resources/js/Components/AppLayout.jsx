@@ -7,7 +7,7 @@ const links = [
     { href: '/', label: 'Startseite', route: 'home' },
     { href: '/abschleppdienst', label: 'Abschleppdienst', route: 'towing' },
     { href: '/autotransport', label: 'Autotransport', route: 'transport' },
-    { href: '/kontakt', label: 'Kontakt', route: 'contact' },
+    { href: '/kontakt', label: 'Direktkontakt', route: 'contact' },
 ];
 
 function Brand({ business }) {
@@ -24,16 +24,17 @@ function Brand({ business }) {
 }
 
 export default function AppLayout({ children }) {
-    const { business, flash, pageTitle } = usePage().props;
+    const { business, flash, pageTitle, description, canonical } = usePage().props;
     const [menuOpen, setMenuOpen] = useState(false);
     const currentPath = typeof window === 'undefined' ? '/' : window.location.pathname;
 
     return (
         <div className={`site-shell${business.phone || business.whatsapp ? ' has-contact-dock' : ''}`}>
             <Head title={pageTitle}>
-                <meta name="description" content={`${pageTitle}. Sherzad Abschleppdienst Wien – Anfrage für Abschleppdienst, Pannenhilfe und Fahrzeugtransport senden.`} />
+                <meta head-key="description" name="description" content={description} />
+                <link head-key="canonical" rel="canonical" href={canonical} />
                 <meta property="og:title" content={`${pageTitle} · ${business.name}`} />
-                <meta property="og:description" content="Abschleppdienst, Pannenhilfe und Fahrzeugtransport in Wien. Einsatz und Fahrzeug online anfragen." />
+                <meta property="og:description" content={description} />
                 <meta property="og:type" content="website" />
             </Head>
             <a className="skip-link" href="#main-content">Zum Inhalt springen</a>
@@ -71,13 +72,13 @@ export default function AppLayout({ children }) {
                         <h2>Seiten</h2>
                         <Link href="/abschleppdienst">Abschleppdienst</Link>
                         <Link href="/autotransport">Autotransport</Link>
-                        <Link href="/kontakt">Kontakt & Anfrage</Link>
+                        <Link href="/kontakt">Direktkontakt & Anfrage</Link>
                     </div>
                     <div className="footer-contact-block">
-                        <h2>Kontakt</h2>
+                        <h2>Direktkontakt</h2>
                         <p>{business.name}</p>
                         <p>{business.address}</p>
-                        {business.phone && <a href={`tel:${business.phone.replace(/[^+\d]/g, '')}`}>{business.phone}</a>}
+                        {business.phone && <a href={`tel:${business.phone.replace(/[^+\d]/g, '')}`}>Bei Beschwerden bitte direkt den Chef anrufen:<br />{business.phoneDisplay}</a>}
                         {business.email && <a href={`mailto:${business.email}`}>{business.email}</a>}
                     </div>
                 </div>

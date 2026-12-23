@@ -22,7 +22,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+html { scrollbar-width: none; scroll-behavior: smooth; scroll-padding-top: 96px; }
 body { margin: 0; min-width: 320px; font-family: var(--body); font-size: 15px; line-height: 1.65; background: var(--paper); }
 button, input { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
@@ -90,7 +90,8 @@ h1, h2 { font-family: var(--display); font-weight: 700; letter-spacing: -.025em;
 .hero-section { position: relative; overflow: hidden; background: var(--ink); color: var(--white); }
 .hero-grid { min-height: 580px; padding-top: 77px; padding-bottom: 69px; display: grid; grid-template-columns: minmax(0, .94fr) minmax(390px, .86fr); align-items: center; gap: clamp(40px, 8vw, 110px); }
 .hero-copy { position: relative; z-index: 1; padding-bottom: 18px; }
-.hero-copy .eyebrow { color: #c0c4c3; }
+.hero-copy .eyebrow { color: var(--yellow); font: 700 clamp(17px, 2vw, 26px)/1.15 var(--display); letter-spacing: .055em; text-wrap: balance; }
+.hero-copy .eyebrow-line { flex: 0 0 24px; background: currentColor; }
 .hero-copy h1 { margin: 0 0 22px; font-size: clamp(58px, 7vw, 90px); line-height: .91; letter-spacing: -.035em; }
 .hero-copy h1 em, .page-intro h1 em, .closing-cta h2 em { color: var(--yellow); font-style: normal; }
 .hero-description { max-width: 470px; margin-bottom: 29px; color: #c3c7c6; font-size: 14px; }
@@ -200,6 +201,10 @@ h1, h2 { font-family: var(--display); font-weight: 700; letter-spacing: -.025em;
 .process-index svg { color: var(--red); }
 .process-step h3 { margin: 36px 0 9px; font-family: var(--display); font-size: 22px; font-weight: 600; }
 .process-step p { margin: 0; color: #737a78; font-size: 10px; line-height: 1.65; }
+.district-section { padding-bottom: clamp(56px, 7vw, 100px); }
+.district-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 218px), 1fr)); column-gap: 26px; margin: 28px 0 0; padding: 0; list-style: none; }
+.district-list li { border-top: 1px solid var(--line); padding: 12px 0; font-size: 14px; }
+.district-list strong { margin-right: 8px; border-bottom: 3px solid var(--yellow); font-variant-numeric: tabular-nums; }
 .faq-section { background: #e9e8e2; }
 .google-reviews-section { padding-block: 54px; background: #111315; color: var(--white); }
 .google-reviews-inner { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
@@ -224,7 +229,7 @@ h1, h2 { font-family: var(--display); font-weight: 700; letter-spacing: -.025em;
 .faq-list details p { max-width: 600px; padding: 0 35px 20px 0; margin: 0; color: #646c6b; font-size: 11px; }
 .faq-list details p a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
 .faq-contact-cta { position: relative; grid-column: 1 / -1; margin-top: 24px; padding: 18px 0; display: flex; align-items: center; justify-content: space-between; gap: 18px; background: transparent; color: var(--white); }
-.faq-contact-cta::before { position: absolute; z-index: 0; inset: 0; left: calc((100% - 100vw)/2); right: calc((100% - 100vw)/2); background: var(--ink); content: ''; }
+.faq-contact-cta::before { position: absolute; z-index: 0; inset: 0; box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); background: var(--ink); content: ''; }
 .faq-contact-cta > * { position: relative; z-index: 1; }
 .faq-contact-cta p { margin: 0; font-family: var(--display); font-size: 23px; font-weight: 700; }
 .faq-contact-cta .button-call { min-height: 46px; padding-inline: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; text-decoration: none; font-size: 11px; font-weight: 700; }
@@ -393,7 +398,7 @@ h1, h2 { font-family: var(--display); font-weight: 700; letter-spacing: -.025em;
     .closing-cta h2 { font-size: 56px; }
     .closing-cta-index { right: 0; bottom: -35px; font-size: 230px; }
     .page-intro { padding-top: 62px; padding-bottom: 44px; }
-    .page-intro h1 { font-size: clamp(55px, 14vw, 78px); }
+    .page-intro h1 { font-size: min(13.5vw, 78px); }
     .page-intro-copy { font-size: 12px; }
     .service-hero-band { min-height: unset; padding: 25px; grid-template-columns: 60px 1fr; gap: 18px; }
     .service-hero-stamp { width: 58px; height: 58px; }

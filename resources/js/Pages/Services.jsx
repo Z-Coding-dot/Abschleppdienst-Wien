@@ -10,7 +10,7 @@ import { PageIntro, PageMotion, SectionHeading } from '../Components/PageMotion'
 function ServicesPage() {
     return (
         <PageMotion>
-            <PageIntro eyebrow="Leistung / Abschleppdienst" title={<>Abschleppdienst<br /><em>und Pannenhilfe.</em></>} text="Schildern Sie uns die Situation und den Standort des Fahrzeugs. So kann die Anfrage für Abschleppdienst oder Pannenhilfe eingeordnet werden." />
+            <PageIntro eyebrow="Abschleppservice Wien" title={<>Abschleppdienst<br /><em>und Pannenhilfe.</em></>} text="Autopanne in Wien? Sagen Sie uns, wo Sie stehen und was passiert ist. Bei einer Unfallbergung hilft uns auch die Angabe, ob das Fahrzeug auf der Fahrbahn oder abseits der Straße steht." />
             <div className="service-hero-band page-width">
                 <div className="service-hero-stamp"><Truck size={28} strokeWidth={1.5} aria-hidden="true" /><span>SHERZAD<br />WIEN</span></div>
                 <div><p className="eyebrow">Fahrzeughilfe</p><h2>Was ist passiert?</h2><p>Ob Fahrzeugdefekt oder erforderlicher Transport – wählen Sie die passende Anfrageart und beschreiben Sie kurz den Einsatz.</p></div>

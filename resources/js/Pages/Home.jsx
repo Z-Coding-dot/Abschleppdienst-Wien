@@ -7,6 +7,13 @@ import InquiryForm from '../Components/InquiryForm';
 import TowingFaqs from '../Components/TowingFaqs';
 import { PageMotion, SectionHeading } from '../Components/PageMotion';
 
+const districts = [
+    'Innere Stadt', 'Leopoldstadt', 'Landstraße', 'Wieden', 'Margareten', 'Mariahilf',
+    'Neubau', 'Josefstadt', 'Alsergrund', 'Favoriten', 'Simmering', 'Meidling',
+    'Hietzing', 'Penzing', 'Rudolfsheim-Fünfhaus', 'Ottakring', 'Hernals', 'Währing',
+    'Döbling', 'Brigittenau', 'Floridsdorf', 'Donaustadt', 'Liesing',
+];
+
 const offerings = [
     { no: '01', title: 'Abschleppdienst', text: 'Transportanfrage fuer ein nicht fahrbereites oder liegengebliebenes Fahrzeug.', icon: Truck, href: '/abschleppdienst', image: '/images/card-towing.jpeg', alt: 'Sherzad-Abschleppfahrzeug mit geladenem Auto' },
     { no: '02', title: 'Pannenhilfe', text: 'Schildern Sie die Panne und den aktuellen Standort des Fahrzeugs.', icon: Wrench, href: '/abschleppdienst', image: '/images/card-roadside.jpeg', alt: 'Pannenhilfsfahrzeug am Einsatzort' },
@@ -93,6 +100,17 @@ function HomePage() {
                     <article className="process-step"><span className="process-index">02 <CarFront size={17} aria-hidden="true" /></span><h3>Fahrzeug beschreiben</h3><p>Fahrzeugart und Rollfähigkeit helfen bei der ersten Einordnung.</p></article>
                     <article className="process-step"><span className="process-index">03 <ShieldCheck size={17} aria-hidden="true" /></span><h3>Kontakt aufnehmen</h3><p>Hinterlassen Sie Ihre Telefonnummer für die weitere Abstimmung.</p></article>
                 </div>
+            </section>
+
+            <section className="page-width district-section">
+                <SectionHeading eyebrow="Einsatzgebiet" title="Abschleppdienst in allen 23 Wiener Bezirken">
+                    <p>Sie brauchen Autohilfe in Ihrer Nähe? Nennen Sie uns die Postleitzahl, die Straße und die nächste Hausnummer oder Kreuzung. So können wir die Anfahrtszeit besser einschätzen.</p>
+                </SectionHeading>
+                <ul className="district-list">
+                    {districts.map((name, index) => (
+                        <li key={name}><strong>{1010 + index * 10}</strong> {name}</li>
+                    ))}
+                </ul>
             </section>
 
             <section className="faq-section section-pad">

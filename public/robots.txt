@@ -1,2 +1,4 @@
 User-agent: *
 Disallow:
+
+Sitemap: https://sherzad-abschleppdienst.at/sitemap.xml
