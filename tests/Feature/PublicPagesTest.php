@@ -7,6 +7,15 @@ use Tests\TestCase;
 
 class PublicPagesTest extends TestCase
 {
+    public function test_layout_renders_without_seo_props(): void
+    {
+        $this->withoutVite();
+        $this->view('app', ['page' => ['component' => 'Home', 'props' => []]])
+            ->assertSee('name="description" content="Sherzad Abschleppdienst Wien', false)
+            ->assertSee('rel="canonical" href="'.url()->current().'"', false)
+            ->assertSee('Abschleppdienst Wien · Sherzad');
+    }
+
     public function test_public_pages_render_the_expected_inertia_pages(): void
     {
         $pages = [
