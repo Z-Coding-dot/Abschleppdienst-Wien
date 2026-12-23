@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useForm } from '@inertiajs/react';
+import { Link, useForm, usePage } from '@inertiajs/react';
 import { AlertTriangle, ArrowLeft, ArrowRight, CarFront, Check, Clock3, MapPin, Truck, Wrench } from 'lucide-react';
 
 const steps = ['Einsatz', 'Zeitpunkt', 'Fahrzeug', 'Kontaktdaten'];
@@ -40,6 +40,7 @@ function Field({ id, label, error, ...props }) {
 }
 
 export default function InquiryForm({ compact = false, variant = 'general' }) {
+    const { business } = usePage().props;
     const transportOnly = variant === 'transport';
     const stepLabels = transportOnly ? ['Zeitpunkt', 'Fahrzeug', 'Kontaktdaten'] : steps;
     const lastStep = stepLabels.length - 1;
@@ -82,9 +83,33 @@ export default function InquiryForm({ compact = false, variant = 'general' }) {
 
     const submit = (event) => {
         event.preventDefault();
+        const whatsappNumber = (business.whatsapp || '').replace(/\D/g, '');
+        const whatsappWindow = whatsappNumber ? window.open('', '_blank') : null;
         form.post('/anfrage', {
             preserveScroll: true,
-            onError: () => setStep(lastStep),
+            onSuccess: () => {
+                if (!whatsappWindow) return;
+
+                const serviceLabels = { towing: 'Towing', breakdown: 'Roadside assistance', transport: 'Vehicle transport' };
+                const timeLabels = { asap: 'As soon as possible', hours: 'Within the next few hours', today: 'Today', scheduled: 'By appointment' };
+                const message = [
+                    'Hello, I would like to make an inquiry:',
+                    `Service: ${serviceLabels[form.data.service_type] || form.data.service_type}`,
+                    `Requested time: ${timeLabels[form.data.requested_time] || form.data.requested_time}`,
+                    `Vehicle rollable: ${form.data.vehicle_rollable === '1' ? 'Yes' : 'No'}`,
+                    `Pickup: ${form.data.pickup_location}`,
+                    `Destination: ${form.data.destination || 'Not specified'}`,
+                    `Vehicle: ${form.data.vehicle_description}`,
+                    `Phone: ${form.data.phone}`,
+                    `Email: ${form.data.email || 'Not provided'}`,
+                ].join('\n');
+
+                whatsappWindow.location.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+            },
+            onError: () => {
+                whatsappWindow?.close();
+                setStep(lastStep);
+            },
         });
     };
 

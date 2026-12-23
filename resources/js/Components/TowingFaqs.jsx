@@ -7,10 +7,6 @@ const questions = [
         answer: 'In Wien sind wir meist in 30–45 Minuten vor Ort. Die tatsächliche Ankunftszeit hängt von Standort, Verkehr und Auslastung ab. Für Autobahn oder Umland rufen Sie bitte kurz an, damit wir eine aktuelle Einschätzung geben können.',
     },
     {
-        question: 'Wie wird mein Fahrzeug abgeschleppt?',
-        answer: 'Wir verwenden einen Abschlepp-LKW mit geeigneter Ausrüstung. Je nach Zustand wird das Fahrzeug mit einer Winde auf die Ladefläche gezogen oder hinaufgefahren.',
-    },
-    {
         question: 'Kann ich mit dem Abschleppdienst mitfahren?',
         answer: 'Ja. Wir bringen Sie gemeinsam mit Ihrem Fahrzeug sicher zum vereinbarten Zielort.',
     },
@@ -29,6 +25,14 @@ const questions = [
     {
         question: 'Die Ladezone ist verparkt – können Sie abschleppen?',
         answer: <>Nein. Wir übernehmen keine Aufträge zum Entfernen von Fahrzeugen aus Ladezonen. Bitte wenden Sie sich an die <a href="https://www.wien.gv.at/kontakt/ma48-abschleppgruppe" target="_blank" rel="noreferrer">zuständige Stelle der Stadt Wien</a> oder die Polizei.</>,
+    },
+    {
+        question: 'Kann ich in Wien rund um die Uhr Hilfe anfragen?',
+        answer: 'Das Onlineformular steht Ihnen 24 Stunden am Tag zur Verfügung. Wenn Sie bei einer Autopanne Soforthilfe brauchen, rufen Sie bitte an, um die aktuelle Verfügbarkeit zu klären.',
+    },
+    {
+        question: 'Wie kann ich mein Auto in Wien möglichst günstig abschleppen lassen?',
+        answer: 'Fragen Sie vor dem Auftrag nach einer Kostenschätzung. Nennen Sie uns Abholort, Ziel und Fahrzeugtyp. Sagen Sie auch, ob sich das Auto noch lenken und rollen lässt oder eine Fahrzeugbergung nötig ist.',
     },
 ];
 

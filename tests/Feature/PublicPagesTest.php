@@ -18,10 +18,15 @@ class PublicPagesTest extends TestCase
             '/datenschutz' => 'Privacy',
         ];
 
+        $sitemap = $this->get('/sitemap.xml')->assertOk();
+        $this->assertCount(count($pages), simplexml_load_string($sitemap->getContent())->url);
         foreach ($pages as $uri => $component) {
+            $sitemap->assertSee('<loc>'.url($uri).'</loc>', false);
             $this->get($uri)
                 ->assertOk()
-                ->assertInertia(fn (Assert $page) => $page->component($component));
+                ->assertSee('rel="canonical" href="'.url($uri).'"', false)
+                ->assertInertia(fn (Assert $page) => $page->component($component)
+                    ->has('description')->where('canonical', url($uri)));
         }
     }
 }

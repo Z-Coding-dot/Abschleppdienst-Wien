@@ -11,7 +11,7 @@ import '../css/app.css';
 const pages = import.meta.glob('./Pages/**/*.jsx');
 
 createInertiaApp({
-    title: (title) => title ? `${title} · Sherzad Abschleppdienst Wien` : 'Sherzad Abschleppdienst Wien',
+    title: (title) => title ? `${title} · Sherzad` : 'Sherzad Abschleppdienst Wien',
     resolve: (name) => pages[`./Pages/${name}.jsx`](),
     setup({ el, App, props }) {
         createRoot(el).render(<App {...props} />);

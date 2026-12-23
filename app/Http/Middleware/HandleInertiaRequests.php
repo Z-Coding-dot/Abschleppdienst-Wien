@@ -23,6 +23,7 @@ class HandleInertiaRequests extends Middleware
                 'taxNumber' => config('business.tax_number'),
                 'gisaNumber' => config('business.gisa_number'),
                 'phone' => config('business.phone'),
+                'phoneDisplay' => preg_replace('/^\+/', '00', (string) config('business.phone')),
                 'whatsapp' => config('business.whatsapp'),
                 'email' => config('business.email'),
                 'googleReviewsUrl' => config('business.google_reviews_url'),
